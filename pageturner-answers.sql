@@ -43,8 +43,10 @@ Q11. How many books belong to each genre? Show the genre_id and the count. (Stre
 the moment you're comfortable: show the genre name instead of its id — that needs a
 join, which is Tier 3.)
 */
-SELECT genre_id, COUNT(*) FROM books
-GROUP BY genre_id;
+SELECT g.name, COUNT(*) FROM books AS b
+INNER JOIN genres AS g
+ON g.genre_id = b.genre_id
+GROUP BY g.genre_id;
 
 -- Q12. What is the total stock quantity held in each genre? 
 SELECT genre_id, SUM(stock_quantity) FROM books
