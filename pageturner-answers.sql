@@ -112,3 +112,31 @@ FROM books AS b
 INNER JOIN reviews AS r
 ON r.book_id = b.book_id
 GROUP BY b.book_id;
+
+-- Q22. Find all books priced above the average book price.
+SELECT * 
+FROM books
+WHERE price >
+(SELECT AVG(price) FROM books);
+
+/*
+Q23. Find all books that have never been ordered (they appear in books but never in
+order_items).
+*/
+SELECT *
+FROM books  
+WHERE book_id NOT IN (SELECT book_id FROM order_items);
+
+-- Q24. Find all customers who have never placed an order. 
+SELECT *
+FROM customers
+WHERE customer_id NOT IN (SELECT customer_id FROM orders);
+
+-- Q25. Which book has the most total reviews? Show the title and the number of reviews. 
+SELECT b.title, COUNT(r.review_id) 
+FROM books AS b
+INNER JOIN reviews AS r
+ON r.book_id = b.book_id
+GROUP BY b.book_id
+ORDER BY COUNT(r.review_id) DESC
+LIMIT 1;
